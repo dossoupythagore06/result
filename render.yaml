@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: discord-multi-bot
+    runtime: docker
+    rootDir: multi-bot
+    dockerfilePath: ./Dockerfile
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: BOT_PREFIX
+        value: "!"

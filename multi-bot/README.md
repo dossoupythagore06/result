@@ -38,3 +38,21 @@ Active les intents `Server Members` et `Message Content` dans le portail develop
 ```bash
 python bot.py
 ```
+
+## Deploiement sur Render (mise en ligne 24/7)
+
+Le depot contient un `render.yaml` (a la racine) et un `Dockerfile` (avec ffmpeg
+inclus) prets a l'emploi. Le bot lance aussi un petit serveur HTTP interne pour
+respecter le plan gratuit de Render qui exige un port ouvert.
+
+1. Va sur https://render.com et connecte-toi avec ton compte GitHub.
+2. Clique **New → Blueprint** et selectionne ce depot (`dossoupythagore06/result`).
+   Render detecte automatiquement le `render.yaml`.
+3. Dans les variables d'environnement, renseigne **`DISCORD_TOKEN`** avec le token
+   de ton bot (onglet Bot du portail developpeur). Ne le mets jamais dans le code.
+4. Clique **Apply / Deploy**. Render build l'image Docker et lance le bot.
+5. Le bot passe **en ligne** sur ton serveur Discord une fois le deploiement termine.
+
+Note : sur le plan gratuit, le service peut se mettre en veille apres une periode
+d'inactivite HTTP. Pour un bot toujours actif, utilise un plan payant ou un service
+de "ping" externe qui appelle l'URL du service regulierement.

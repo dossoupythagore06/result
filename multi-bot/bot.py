@@ -6,6 +6,8 @@ import discord
 from discord.ext import commands
 from dotenv import load_dotenv
 
+from keep_alive import start_keep_alive
+
 load_dotenv()
 
 TOKEN = os.environ["DISCORD_TOKEN"]
@@ -33,6 +35,7 @@ async def on_ready():
 
 
 async def main():
+    await start_keep_alive()
     async with bot:
         for extension in INITIAL_EXTENSIONS:
             await bot.load_extension(extension)
